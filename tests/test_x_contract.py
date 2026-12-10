@@ -144,7 +144,7 @@ class XContractTest(unittest.IsolatedAsyncioTestCase):
         await self.client.x_ranks_batch("alice, @bob")
         self.assertEqual(self.requests[-1].url.params["handles"], "alice,bob")
         before = len(self.requests)
-        for bad in ([], "", ["@bad!"], [f"u_{i}" for i in range(51)]):
+        for bad in ([], "", ["@bad!"], [f"u_{i}" for i in range(21)]):
             with self.assertRaises(InfluenceError):
                 await self.client.x_ranks_batch(bad)
         self.assertEqual(len(self.requests), before)

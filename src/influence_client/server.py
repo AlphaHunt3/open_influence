@@ -94,9 +94,9 @@ async def get_kol_ranks(handle: str) -> dict:
 
 @server.tool(annotations=READ_ONLY)
 async def get_kol_ranks_batch(
-    handles: Annotated[list[str], Field(min_length=1, max_length=50, description="1 to 50 X handles (with or without leading @).")]
+    handles: Annotated[list[str], Field(min_length=1, max_length=20, description="1 to 20 X handles (with or without leading @).")]
 ) -> dict:
-    """Batch query six AI/Web3 x global/international/cn ranks and project ranks for 1 to 50 handles. One credit per matched KOL returned in items (0 to 50 credits); unmatched handles in missing_handles and errors cost zero."""
+    """Batch query six AI/Web3 x global/international/cn ranks and project ranks for 1 to 20 handles. One credit per matched KOL returned in items (0 to 20 credits); unmatched handles in missing_handles and errors cost zero."""
     return await call("x_ranks_batch", handles=handles)
 
 

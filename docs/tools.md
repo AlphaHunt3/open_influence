@@ -19,7 +19,7 @@ CLI lists default to10. SDK and local MCP main rankings default to10; optional d
 | `get_pro_leaderboard` | `pro` | `pro_leaderboard()` | `/api/v1/pro/leaderboards/{platform}` | 0; active Pro required |
 | `get_kol_profile` | `profile HANDLE` | `x_profile(handle)` | `/api/v1/kols/{handle}` | 1 |
 | `get_kol_ranks` | `ranks HANDLE` | `x_ranks(handle)` | `/api/v1/kols/{handle}/ranks` | 1 |
-| `get_kol_ranks_batch` | `ranks-batch HANDLES...` | `x_ranks_batch(handles)` | `/api/v1/kols/ranks/batch` | 1 per matched KOL in `items` (0–50); `missing_handles` cost 0 |
+| `get_kol_ranks_batch` | `ranks-batch HANDLES...` | `x_ranks_batch(handles)` | `/api/v1/kols/ranks/batch` | 1 per matched KOL in `items` (0–20); `missing_handles` cost 0 |
 | `get_smart_followers` | `smart-followers HANDLE` | `x_smart_followers(handle)` | `/api/v1/kols/{handle}/smart-followers` | 1 per successful nonempty page across all three groups |
 | `get_kol_social` | `social HANDLE` | `x_social(handle)` | `/api/v1/kols/{handle}/social` | 1 per successful nonempty page across all four types |
 | `get_kol_circle` | `circle HANDLE` | `x_circle(handle)` | `/api/v1/kols/{handle}/circle` | 1 per successful nonempty page, including cached data |

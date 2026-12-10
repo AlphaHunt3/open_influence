@@ -35,7 +35,7 @@ def parser():
         command.add_argument("handle")
         if name == "profile-history":
             command.add_argument("--limit", type=int, default=10)
-    ranks_batch = sub.add_parser("ranks-batch", help="Batch six X sector/region ranks for 1–50 handles; one credit per matched KOL in items")
+    ranks_batch = sub.add_parser("ranks-batch", help="Batch six X sector/region ranks for 1–20 handles; one credit per matched KOL in items")
     ranks_batch.add_argument("handles", nargs="+")
     followers = sub.add_parser("smart-followers", help="X global, Chinese and Top100 follower groups; one credit per nonempty page, all groups included")
     followers.add_argument("handle")

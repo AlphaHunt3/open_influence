@@ -55,9 +55,9 @@ def handle_batch(handles):
                 raise InfluenceError("invalid_parameter", "Use an X handle of 1–15 letters, numbers or underscores", 422)
             raw.extend(parts)
     else:
-        raise InfluenceError("invalid_parameter", "Provide between 1 and 50 X handles per batch request", 422)
-    if not 1 <= len(raw) <= 50:
-        raise InfluenceError("invalid_parameter", "Provide between 1 and 50 X handles per batch request", 422)
+        raise InfluenceError("invalid_parameter", "Provide between 1 and 20 X handles per batch request", 422)
+    if not 1 <= len(raw) <= 20:
+        raise InfluenceError("invalid_parameter", "Provide between 1 and 20 X handles per batch request", 422)
     seen = {}
     for item in raw:
         cleaned = identifier(item)
