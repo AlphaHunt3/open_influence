@@ -35,7 +35,7 @@ dist/installed-venv/bin/python scripts/verify_installed_client.py --offline
 
 Run the same check for Python3.12. To verify the source distribution separately, install `dist/influence_client-0.1.0.tar.gz` into another clean environment and run the same verifier. CI covers Python3.10/3.12 × wheel/sdist; it does not publish either artifact.
 
-The verifier rejects editable/source imports, invokes the installed CLI and SDK, and performs an actual stdio MCP initialize/list/call exchange. It verifies20 tools, Pro maximum500/default10, invalid Circle/Pro parameters and absence of removed leaderboards. Offline mode uses an empty key and loopback origin; no hosted data requests or credits are involved.
+The verifier rejects editable/source imports, invokes the installed CLI and SDK, and performs an actual stdio MCP initialize/list/call exchange. It verifies21 tools, Pro maximum500/default10, invalid Circle/Pro parameters and absence of removed leaderboards. Offline mode uses an empty key and loopback origin; no hosted data requests or credits are involved.
 
 ## Optional isolated data acceptance
 
@@ -57,7 +57,7 @@ Validation repeated on 2026-11-23:
 | Check | Result |
 | --- | --- |
 | Offline contracts, Python3.10 and3.12 | 15 passed on each interpreter |
-| Local docs / images / surface coverage | 13 Markdown files,20 tools,20 CLI queries passed |
+| Local docs / images / surface coverage | 13 Markdown files,21 tools,21 CLI queries passed |
 | Public OpenAPI and capabilities | 25 SDK cases, all canonical data GET paths passed; no authenticated data calls |
 | Python3.10 wheel installation | CLI / SDK / actual20-tool stdio exchange passed |
 | Python3.10 sdist installation | Same checks passed |

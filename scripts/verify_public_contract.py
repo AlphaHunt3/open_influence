@@ -32,6 +32,7 @@ async def main():
             await client.x_leaderboard(kind=kind)
         await client.x_profile('alice')
         await client.x_ranks('alice')
+        await client.x_ranks_batch(['alice', 'bob'])
         await client.x_smart_followers('alice', limit=40)
         await client.x_social('alice', limit=40)
         await client.x_circle('alice', days=30, limit=40)

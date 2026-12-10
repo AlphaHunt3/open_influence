@@ -70,7 +70,8 @@ async def verify(offline):
             async with ClientSession(*streams) as session:
                 await session.initialize()
                 tools = {tool.name: tool for tool in (await session.list_tools()).tools}
-                assert len(tools) == 20
+                assert len(tools) == 21
+                assert 'get_kol_ranks_batch' in tools
                 assert {"get_hot_kols", "get_hot_tweets", "get_rising_tweets", "get_usage"} <= tools.keys()
                 assert 'get_kol_circle' in tools and 'get_pro_leaderboard' in tools
                 assert 'get_ability_leaderboard' not in tools and 'get_soul_leaderboard' not in tools

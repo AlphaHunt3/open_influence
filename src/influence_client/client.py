@@ -42,6 +42,29 @@ def identifier(value, square=False):
     return quote(value, safe="")
 
 
+def handle_batch(handles):
+    if isinstance(handles, str):
+        raw = [part for part in handles.split(",") if part.strip()]
+    elif isinstance(handles, (list, tuple)):
+        raw = []
+        for entry in handles:
+            if not isinstance(entry, str):
+                raise InfluenceError("invalid_parameter", "Use an X handle of 1–15 letters, numbers or underscores", 422)
+            parts = [part for part in entry.split(",") if part.strip()]
+            if not parts:
+                raise InfluenceError("invalid_parameter", "Use an X handle of 1–15 letters, numbers or underscores", 422)
+            raw.extend(parts)
+    else:
+        raise InfluenceError("invalid_parameter", "Provide between 1 and 50 X handles per batch request", 422)
+    if not 1 <= len(raw) <= 50:
+        raise InfluenceError("invalid_parameter", "Provide between 1 and 50 X handles per batch request", 422)
+    seen = {}
+    for item in raw:
+        cleaned = identifier(item)
+        seen.setdefault(cleaned.lower(), cleaned)
+    return ",".join(seen.values())
+
+
 class InfluenceClient:
     """Use as ``async with InfluenceClient() as client``.
 
@@ -132,6 +155,9 @@ class InfluenceClient:
 
     async def x_ranks(self, handle):
         return await self._get(f"/api/v1/kols/{identifier(handle)}/ranks")
+
+    async def x_ranks_batch(self, handles):
+        return await self._get("/api/v1/kols/ranks/batch", {"handles": handle_batch(handles)})
 
     async def x_smart_followers(self, handle, sector="web3", limit=None):
         return await self._get(f"/api/v1/kols/{identifier(handle)}/smart-followers",

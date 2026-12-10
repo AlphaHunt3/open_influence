@@ -50,6 +50,7 @@ class FeatureCoverageTest(unittest.IsolatedAsyncioTestCase):
             (["hot-kols", "--days", "7", "--sector", "ai", "--region", "en", "--limit", "40"], "hot", {"kind": "hot-kols", "days": 7, "sector": "ai", "region": "en", "limit": 40}),
             (["hot-tweets", "--sector", "ai", "--limit", "2"], "hot", {"kind": "hot-tweets", "sector": "ai", "region": "cn", "limit": 2}),
             (["rising-tweets", "--sector", "ai"], "hot", {"kind": "rising-tweets", "sector": "ai", "region": "cn", "limit": 10}),
+            (["ranks-batch", "alice", "bob"], "x_ranks_batch", {"handles": ["alice", "bob"]}),
             (["smart-followers", "alice", "--limit", "40"], "x_smart_followers", {"handle": "alice", "sector": "web3", "limit": 40}),
             (["circle", "alice", "--days", "30", "--limit", "40"], "x_circle", {"handle": "alice", "days": 30, "limit": 40}),
             (["profile-history", "alice", "--limit", "40"], "x_profile_history", {"handle": "alice", "limit": 40}),
@@ -68,7 +69,7 @@ class FeatureCoverageTest(unittest.IsolatedAsyncioTestCase):
         # Map public operations, not just command count: every API family needs an entry point.
         commands = {
             "capabilities": [], "usage": [], "x": [], "pro": [], "profile": ["alice"],
-            "ranks": ["alice"], "smart-followers": ["alice"], "circle": ["alice"],
+            "ranks": ["alice"], "ranks-batch": ["alice", "bob"], "smart-followers": ["alice"], "circle": ["alice"],
             "social": ["alice"], "profile-history": ["alice"], "abilities": ["alice"],
             "weekly": [], "square": [], "square-profile": ["123"], "square-abilities": ["123"],
             "square-weekly": [], "youtube": [], "hot-kols": [], "hot-tweets": [], "rising-tweets": [],

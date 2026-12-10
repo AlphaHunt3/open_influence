@@ -136,6 +136,21 @@ class XContractTest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(InfluenceError):
             await self.client.square_weekly(region="cn")
 
+    async def test_ranks_batch_normalization_and_limits(self):
+        result = await self.client.x_ranks_batch(["@Alice", "alice", "Bob"])
+        self.assertEqual(self.requests[-1].url.path, "/api/v1/kols/ranks/batch")
+        self.assertEqual(self.requests[-1].url.params["handles"], "Alice,Bob")
+        self.assertEqual(result["_client"]["credits_charged"], 8)
+        await self.client.x_ranks_batch("alice, @bob")
+        self.assertEqual(self.requests[-1].url.params["handles"], "alice,bob")
+        before = len(self.requests)
+        for bad in ([], "", ["@bad!"], [f"u_{i}" for i in range(51)]):
+            with self.assertRaises(InfluenceError):
+                await self.client.x_ranks_batch(bad)
+        self.assertEqual(len(self.requests), before)
+        tools = {tool.name: tool for tool in await server.list_tools()}
+        self.assertIn("get_kol_ranks_batch", tools)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -49,7 +49,7 @@ Both KOL ranking queries cost0 credits. Profiles and other account details may c
 | Which Binance Square creators should I research? | Influence ranks, profiles, abilities and seven-day total/smart-follower gains |
 | Which AI or crypto YouTube channels are influential? | Separate weekly AI/Web3 ranks, subscriber counts, scores and basic metrics |
 
-Main ranking endpoints return up to 100 accounts on either plan; the separate Pro endpoint returns up to 500 with active Pro access. Detail, hot and weekly lists allow up to10 entries in each group on Free or40 on Pro, subject to source coverage. Local MCP exposes20 tools, including REST-backed usage discovery. [Full MCP / CLI / SDK map →](docs/tools.md)
+Main ranking endpoints return up to 100 accounts on either plan; the separate Pro endpoint returns up to 500 with active Pro access. Detail, hot and weekly lists allow up to10 entries in each group on Free or40 on Pro, subject to source coverage. Local MCP exposes21 tools, including REST-backed usage discovery. [Full MCP / CLI / SDK map →](docs/tools.md)
 
 **Research example:** a10-person ranking → three profiles → three ability models costs at most6 credits. [Research recipes →](docs/recipes.md)
 
@@ -74,6 +74,7 @@ KOL ranking calls above cost0 credits. Optional account-data and tweet queries a
 
 ```bash
 uv run influence-client ranks VitalikButerin
+uv run influence-client ranks-batch cz_binance VitalikButerin
 uv run influence-client smart-followers VitalikButerin --limit 2
 uv run influence-client circle VitalikButerin --days 7 --limit 2
 uv run influence-client hot-tweets --sector web3 --region en --limit 5

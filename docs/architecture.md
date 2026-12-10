@@ -14,7 +14,7 @@ flowchart LR
   DATA --> Y[YouTube ready weekly publications]
 ```
 
-The local MCP is a typed REST adapter, not a second collector or billing server. It exposes 20 tools matching the hosted set, including free get_usage via REST. It pools one async HTTP client per MCP process and performs one data request per tool call. Capability discovery uses public metadata and sends no API key.
+The local MCP is a typed REST adapter, not a second collector or billing server. It exposes 21 tools matching the hosted set, including free get_usage via REST. It pools one async HTTP client per MCP process and performs one data request per tool call. Capability discovery uses public metadata and sends no API key.
 
 Defaults:
 

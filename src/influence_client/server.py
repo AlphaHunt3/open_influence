@@ -93,6 +93,14 @@ async def get_kol_ranks(handle: str) -> dict:
 
 
 @server.tool(annotations=READ_ONLY)
+async def get_kol_ranks_batch(
+    handles: Annotated[list[str], Field(min_length=1, max_length=50, description="1 to 50 X handles (with or without leading @).")]
+) -> dict:
+    """Batch query six AI/Web3 x global/international/cn ranks and project ranks for 1 to 50 handles. One credit per matched KOL returned in items (0 to 50 credits); unmatched handles in missing_handles and errors cost zero."""
+    return await call("x_ranks_batch", handles=handles)
+
+
+@server.tool(annotations=READ_ONLY)
 async def get_smart_followers(handle: str, sector: Sector = "web3", limit: Limit | None = None) -> dict:
     """Select sector=ai/web3; output pools are data.global.items, data.cn.items and data.top.items (global, Chinese and Top100 KOL), not ai/web3 groups. Each pool includes available_count, total_count and source_limited. Up to 10 entries on Free or 40 on Pro in each pool. One credit per successful nonempty page across all groups, never per account; empty results and failures cost zero. International does not mean verified English."""
     return await call("x_smart_followers", handle=handle, sector=sector, limit=limit)
