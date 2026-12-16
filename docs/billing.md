@@ -18,7 +18,7 @@ X rank is refreshed on login and checked against the immutable X identity. Pro r
 
 KOL leaderboards, popular KOLs and weekly KOL lists cost 0 credits, including Pro Top500 (active Pro required). Daily hot/rising tweet API/MCP requests cost 1 credit per successful nonempty request on Free and Pro, independent of returned count. Website browsing remains free. Profiles, single-account rank matrices and ability models cost 1 credit per successful account response; batch rank queries (`/api/v1/kols/ranks/batch`, 1–20 handles) cost 1 credit per matched KOL returned in `items` (0 to 20 credits, while unmatched handles in `missing_handles` cost 0). Smart Followers, Social, Circle and Profile History cost **1 credit per successful nonempty page**, including all returned groups and records, never per account/event/partner/snapshot. `limit` applies separately to each follower group or social event type; plan caps remain Free 10 / Pro 40. Cached nonempty Circle pages have the same price. Errors, empty results, metadata, protocol operations and usage queries cost zero credits. Data calls, including free rankings and failed admitted calls, count toward request limits; usage and discovery do not. Repeating a billable read is a new request. Rankings remain free after credit exhaustion.
 
-Daily/monthly counters, keys and equivalent REST/MCP calls share the account’s ledger. Free allows120 requests per rolling60 seconds globally and5,000 per UTC day, with60/minute and100/day per endpoint. Pro allows300/minute globally and30,000/day, with60/minute and500/day per endpoint. Rotating keys or requesting another handle does not bypass it. Square’s alias shares the canonical endpoint counter.
+Daily/monthly counters, keys and equivalent REST/MCP calls share the account’s ledger. Free allows120 requests per rolling60 seconds globally and5,000 per UTC day. Pro allows300/minute globally and30,000/day. Rotating keys or requesting another handle does not bypass it. All endpoints share the global account counter; there are no additional per-endpoint caps.
 
 Read the actual balance:
 
@@ -47,7 +47,7 @@ Detail, weekly and hot lists use up to 10 entries on Free or 40 on Pro per group
 | Free and Pro | $50 | 60,000 |
 | Free and Pro | $100 | 150,000 |
 
-Buy on the account website using crypto or card; both top-up methods are one-time payments. Purchased credits never expire, survive UTC resets and Pro expiry, and do not activate or extend Pro. Free accounts retain Free data limits after recharging. Available plan allowance is spent first, then purchased credits; the allowance daily cap does not block spending purchased credits. Endpoint rate limits still apply.
+Buy on the account website using crypto or card; both top-up methods are one-time payments. Purchased credits never expire, survive UTC resets and Pro expiry, and do not activate or extend Pro. Free accounts retain Free data limits after recharging. Available plan allowance is spent first, then purchased credits; the allowance daily cap does not block spending purchased credits. Global account request limits still apply.
 
 The account page shows the permanent balance, recent paid receipts and a manual refresh action. Payment verification is idempotent and uses the order’s frozen purchase terms. Automated checks and a read-only live audit have passed; actual funded top-up acceptance is still pending. No agent tool purchases credits.
 
