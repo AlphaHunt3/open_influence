@@ -105,7 +105,7 @@ X的`en`是国际来源池，并非严格英文筛选。新进入榜单包含重
 
 币安周增长榜新增 `square-weekly --region cn`（或 `en`），在全站影响力Top1000候选中先筛语言再截取。先检查capabilities中的weekly_regions；客户端会拒绝未确认对应语言的非空结果，避免旧服务忽略参数。历史不足时仍无结果。
 
-Circle：`uv run influence-client circle cz_binance --days 7 --limit 10`，或MCP `get_kol_circle`。默认7天、可选1至30天；每组免费最多10位、Pro最多40位，各方向至少有一次直接回复/引用/转推。按双方唯一互动帖总数、较小方向计数、账号ID排序，整页成功且非空时扣1积分，不按伙伴数累计。覆盖不完整时保留partial；SQL超时可返回不扣分的pending和建议重试时间，客户端不会自动轮询。缓存数据保留原时间，命中缓存仍正常计费；其他故障不伪装为空榜成功。
+Circle：`uv run influence-client circle phyrexni --days 30 --limit 10`，或 MCP `get_kol_circle`。仅返回已发布的30天加权互动榜，包含单向及双向互动，按来源评分排序。免费最多10个账号，Pro最多40个；成功且非空的整页查询扣1积分，缓存命中同价。账号没有已发布结果时返回空列表且不扣分，不代表没有互动；账号不存在和来源故障仍返回错误。meta保留实际统计区间、计算及发布时间，不在线计算或轮询。
 
 Pro：`uv run influence-client pro --platform x --sector ai --region cn --limit 10`，或MCP `get_pro_leaderboard`。需要有效Pro，最多500条，榜单查询不扣credits；本地默认10、服务端默认500。普通接口仍最多100。币安/YouTube不提供区域池。当前数据量、周次及不足说明以响应元数据为准，不凑数。两站使用X/Google共享账号权益，不需要钱包绑定。
 

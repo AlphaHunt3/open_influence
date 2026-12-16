@@ -44,7 +44,7 @@ class XContractTest(unittest.IsolatedAsyncioTestCase):
                 await call("alice/../../usage")
         with self.assertRaises(InfluenceError):
             await self.client.x_smart_followers("alice", sector="unknown")
-        for days in (False, 0, 31, 1.5):
+        for days in (False, 0, 7, 31, 1.5, 30.0):
             with self.assertRaises(InfluenceError):
                 await self.client.x_circle("alice", days=days)
         self.assertEqual(self.requests, [])
@@ -54,7 +54,7 @@ class XContractTest(unittest.IsolatedAsyncioTestCase):
         for name in ("get_kol_ranks", "get_smart_followers", "get_kol_social", "get_kol_circle", "get_profile_history"):
             self.assertIn(name, tools)
         window = tools["get_kol_circle"].inputSchema["properties"]["days"]
-        self.assertEqual((window["minimum"], window["maximum"], window["default"]), (1, 30, 7))
+        self.assertEqual((window["const"], window["default"]), (30, 30))
         limit = tools["get_kol_social"].inputSchema["properties"]["limit"]
         self.assertEqual((limit["anyOf"][0]["minimum"], limit["anyOf"][0]["maximum"], limit["default"]), (1, 100, None))
 

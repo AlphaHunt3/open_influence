@@ -113,8 +113,8 @@ async def get_kol_social(handle: str, limit: SocialLimit | None = None) -> dict:
 
 
 @server.tool(annotations=READ_ONLY)
-async def get_kol_circle(handle: str, days: Annotated[int, Field(ge=1, le=30, strict=True)] = 7, limit: Limit | None = None) -> dict:
-    """Up to 10 entries on Free or 40 on Pro observed bilateral direct reply/quote/repost partners; default7 days. Each direction requires an interaction. One credit per successful nonempty page, including cached pages, never per partner; empty results, pending and failures cost zero. Recorded partial coverage, not all X activity. Inspect status=stale_data and cache timestamps: snapshots can be up to one hour old. Only SQL statement timeouts return status=pending: retry after meta.retry_after_seconds; bounded retry failure is an error."""
+async def get_kol_circle(handle: str, days: Literal[30] = 30, limit: Limit | None = None) -> dict:
+    """Published 30-day ranking by source weighted interaction score, including one-way and mutual interactions. Only days=30 is supported. Up to 10 accounts on Free or 40 on Pro. One credit per successful nonempty page, including cached pages; empty results and failures cost zero. Missing published data returns an empty list, not proof of no interactions. Inspect meta.window_start_at, window_end_at, evaluated_at and published_at for the actual source period. No on-demand computation or polling."""
     return await call("x_circle", handle=handle, days=days, limit=limit)
 
 

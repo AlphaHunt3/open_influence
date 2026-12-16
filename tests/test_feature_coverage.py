@@ -85,12 +85,12 @@ class FeatureCoverageTest(unittest.IsolatedAsyncioTestCase):
         tools = {tool.name for tool in await server.list_tools()}
         self.assertEqual(len(tools), len(commands))
 
-    async def test_circle_pending_is_preserved_without_retry_or_charge(self):
-        self.status = 202
-        self.payload = {"status": "pending", "items": [], "meta": {"reason": "circle_sql_timeout", "retry_after_seconds": 30}}
+    async def test_circle_missing_publication_is_empty_without_retry_or_charge(self):
+        self.status = 200
+        self.payload = {"status": "no_data", "items": [], "meta": {"days": 30, "result_status": "not_in_published_run"}}
         result = await self.client.x_circle("alice", days=30)
-        self.assertEqual(result["status"], "pending")
-        self.assertEqual(result["meta"]["retry_after_seconds"], 30)
+        self.assertEqual(result["status"], "no_data")
+        self.assertEqual(result["meta"]["result_status"], "not_in_published_run")
         self.assertEqual(result["_client"]["credits_charged"], 0)
         self.assertEqual(len(self.requests), 1)
 

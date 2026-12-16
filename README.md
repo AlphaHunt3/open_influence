@@ -43,7 +43,7 @@ Both KOL ranking queries cost0 credits. Profiles and other account details may c
 | Who gained rank this week? | Weekly rank gains, measured in positions |
 | Who is getting new Smart Follower attention? | AI/Web3 weekly attention in Chinese/international pools |
 | Which KOLs and posts are popular today? | Daily/weekly hot KOLs, daily hot tweets and rising tweets in AI/Web3 |
-| Who follows or interacts with this account? | Global, Chinese and Top100 Smart Follower groups; monitored social activity; bilateral Circle |
+| Who follows or interacts with this account? | Global, Chinese and Top100 Smart Follower groups; monitored social activity; published 30-day Circle |
 | What changed about this account? | Recorded profile history and current profile |
 | What does this creator know well? | Published X/Square abilities scoring85 or above, with X evidence where available |
 | Which Binance Square creators should I research? | Influence ranks, profiles, abilities and seven-day total/smart-follower gains |
@@ -76,7 +76,7 @@ KOL ranking calls above cost0 credits. Optional account-data and tweet queries a
 uv run influence-client ranks VitalikButerin
 uv run influence-client ranks-batch cz_binance VitalikButerin
 uv run influence-client smart-followers VitalikButerin --limit 2
-uv run influence-client circle VitalikButerin --days 7 --limit 2
+uv run influence-client circle phyrexni --days 30 --limit 2
 uv run influence-client hot-tweets --sector web3 --region en --limit 5
 uv run influence-client rising-tweets --sector ai --region cn --limit 5
 uv run influence-client pro --platform youtube --sector web3 --limit 500
@@ -113,7 +113,7 @@ The client reports the actual `X-Credits-Charged` header as `_client.credits_cha
 
 X influence uses Smart Followers; hot engagement, rank gain and weekly attention are different measures. `en` is an international pool, not a verified English-only filter. Square growth needs comparable observations within the current influence Top1000. YouTube is a weekly publication, with Web3 mapped to Crypto. Scores are platform-specific.
 
-Circle covers recorded bilateral replies/quotes/reposts, not all X activity. SQL timeouts can return a free `pending` response with a retry delay; the client does not poll automatically. Free unfollow/unfollowed records must be older than72 hours; Pro has no plan time cutoff. Missing source data and historical evidence remain explicit. Do not pad short lists or treat source failures as empty successful examples.
+Circle returns the published **30-day weighted interaction ranking**, including one-way and mutual interactions, in source score order. Only `days=30` is supported. Free accounts can retrieve up to 10 accounts; Pro up to 40. A successful nonempty page costs 1 credit, including cached pages. Missing published results return `status=no_data` with an empty `items` array at zero cost; this does not prove no interactions. Unknown accounts remain 404; source outages, unready or expired publications remain errors. Inspect `meta.window_start_at`, `window_end_at`, `evaluated_at`, `published_at` and `version` for the actual dataset. No online SQL calculation, background prewarming or pending polling is used.
 
 Arbitrary tweet search, complete Following KOL lists, automatic cross-platform identity matching and standalone YouTube profile/ability queries are not offered. [Coverage and errors →](docs/tools.md#coverage-boundaries)
 

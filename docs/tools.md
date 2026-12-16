@@ -91,7 +91,7 @@ Keep returned metadata intact. Lists generally use `{items, meta}`, while profil
 | `insufficient_history` | No comparable baseline; do not fabricate rows |
 | `insufficient_coverage` | Fewer qualifying accounts than the advertised maximum; do not pad results |
 | `stale_data` | Inspect original source/cache time; it is not a current observation |
-| `pending` | Circle SQL timed out; retry the same request after `meta.retry_after_seconds`, without automatic polling |
+| `no_data` | No published Circle result or an empty published ranking; no credits charged. This is not proof of no interactions. |
 | 401 | Correct the private key or create a new one |
 | 403 `pro_required` | Active Pro required; topping up credits does not grant it |
 | 404 | Missing account/model or unavailable endpoint |
@@ -108,7 +108,7 @@ Smart Followers uses the dedicated AI/Web3 follower endpoints with the effective
 
 Social is monitored activity, not all X history. Limits apply separately to following, followed, unfollowing and unfollowed. Free accounts see unfollow events older than72 hours; Pro has no plan time cutoff, subject to available confirmed records. The source confirmation delay is separate from this rule. Profile history is newest-first recorded snapshots, not lifetime history.
 
-Circle measures observed direct replies/quotes/reposts, at least one action in each direction. Ordering uses total unique interaction posts, minimum directional count, then account ID. Missing references remain partial. Cache refresh starts after5 minutes; stale snapshots remain explicitly marked and cannot be served after1 hour without successful recomputation. Cached results retain normal billing. Only a confirmed SQL timeout with the durable cache available returns HTTP202 `pending`; other failures remain errors. Pending has no rows and costs0. Background login prewarming does not itself cost credits.
+Circle returns the published **30-day weighted interaction ranking**, including one-way and mutual interactions, in source score order. Only `days=30` is supported. Free accounts can retrieve up to 10 accounts; Pro up to 40. A successful nonempty page costs 1 credit, including cached pages. Missing published results return `status=no_data` with an empty `items` array at zero cost; this does not prove no interactions. Unknown accounts remain 404; source outages, unready or expired publications remain errors. Inspect `meta.window_start_at`, `window_end_at`, `evaluated_at`, `published_at` and `version` for the actual dataset. No online SQL calculation, background prewarming or pending polling is used.
 
 Pro authorization is checked server-side for the current account; high X rank, organization credits and top-ups do not grant Pro. Current publication metadata determines source count and date, not an old fixed channel total. No wallets or legacy migration are needed for this login flow.
 
@@ -116,7 +116,7 @@ A complete Following KOLs list, arbitrary tweet search/raw timelines, automatic 
 
 ## Billing, freshness and request diagnostics
 
-`meta.billing` reports the actual charged credits and billing unit. Followers, Social, Circle and Profile History are billed once per successful nonempty page, including all records/groups, not per row. Empty results, pending calculations and failures cost zero.
+`meta.billing` reports the actual charged credits and billing unit. Followers, Social, Circle and Profile History are billed once per successful nonempty page, including all records/groups, not per row. Empty results and failures cost zero.
 
 `meta.freshness` distinguishes a published snapshot date from computation time. `snapshot_at=null` and `status=snapshot_time_unknown` explicitly mean no unified snapshot time is known; `served_at` is only the response time. Component dates preserve separate weekly/daily/baseline meanings. Ability model `model_generated_at` is the original published model generation time, even for older models; it does not establish when all input posts were collected. Never substitute an event date, database row update or today's date for a missing snapshot.
 

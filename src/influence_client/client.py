@@ -163,9 +163,9 @@ class InfluenceClient:
         return await self._get(f"/api/v1/kols/{identifier(handle)}/smart-followers",
                                {"sector": choice(sector, ("ai", "web3"), "sector"), **({"limit": count(limit)} if limit is not None else {})})
 
-    async def x_circle(self, handle, days=7, limit=None):
-        if isinstance(days, bool) or not isinstance(days, int) or not 1 <= days <= 30:
-            raise InfluenceError("invalid_parameter", "days must be an integer from 1 to 30", 422)
+    async def x_circle(self, handle, days=30, limit=None):
+        if type(days) is not int or days != 30:
+            raise InfluenceError("invalid_parameter", "Circle supports only the published 30-day ranking; days must be 30", 422)
         return await self._get(f"/api/v1/kols/{identifier(handle)}/circle", {"days": days, **({"limit": count(limit)} if limit is not None else {})})
 
     async def x_social(self, handle, limit=None):

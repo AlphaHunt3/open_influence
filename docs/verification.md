@@ -12,7 +12,7 @@ uv run python scripts/verify_docs.py
 uv run influence-client --help
 ```
 
-Offline HTTP contracts cover AI/Web3 attention and rising-tweet routing, all20 CLI operations, optional list limits, Pro validation and limited coverage, Circle pending, charge-header preservation, permanent usage fields, invalid input, safe errors and no automatic retries. Fixtures are explicitly simulated and contain no real credentials or collected user data. The documentation check validates local links/images and that all MCP tools/CLI queries appear in the reference.
+Offline HTTP contracts cover AI/Web3 attention and rising-tweet routing, all20 CLI operations, optional list limits, Pro validation and limited coverage, Circle missing-publication results, charge-header preservation, permanent usage fields, invalid input, safe errors and no automatic retries. Fixtures are explicitly simulated and contain no real credentials or collected user data. The documentation check validates local links/images and that all MCP tools/CLI queries appear in the reference.
 
 ## Public metadata check
 
