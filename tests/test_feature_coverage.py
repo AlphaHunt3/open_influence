@@ -83,7 +83,8 @@ class FeatureCoverageTest(unittest.IsolatedAsyncioTestCase):
                     await run(parser().parse_args([name, *args]))
                 self.assertEqual(sum(v.await_count for k, v in client._mock_children.items() if not k.startswith("__")), 1)
         tools = {tool.name for tool in await server.list_tools()}
-        self.assertEqual(len(tools), len(commands))
+        self.assertEqual(len(tools) + 1, len(commands))
+        self.assertNotIn("get_binance_square_weekly_trending", tools)
 
     async def test_circle_missing_publication_is_empty_without_retry_or_charge(self):
         self.status = 200

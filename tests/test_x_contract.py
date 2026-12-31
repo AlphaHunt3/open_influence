@@ -60,7 +60,7 @@ class XContractTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_public_rankings_max100_and_social_keeps_its_separate_contract(self):
         tools = {tool.name: tool for tool in await server.list_tools()}
-        for name in ("get_leaderboard", "get_weekly_kols", "get_binance_square_leaderboard", "get_binance_square_weekly_trending", "get_youtube_leaderboard"):
+        for name in ("get_leaderboard", "get_weekly_kols", "get_binance_square_leaderboard", "get_youtube_leaderboard"):
             schema = tools[name].inputSchema["properties"]["limit"]
             self.assertEqual(schema.get("maximum", schema.get("anyOf", [{}])[0].get("maximum")), 100)
         for call in (self.client.x_leaderboard, self.client.x_weekly, self.client.square_leaderboard, self.client.square_weekly, self.client.youtube_leaderboard):

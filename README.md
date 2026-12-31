@@ -1,3 +1,6 @@
+
+> Binance Square serves a fixed snapshot. Automatic updates and 7-day follower-growth rankings are paused. The legacy growth route returns HTTP 410 `feature_paused` without credits being charged. Use the Square influence leaderboard; its source timestamp is unchanged.
+
 <p align="center"><img src="assets/hero.svg" alt="Influence MCP — discover who matters across X, Binance Square and YouTube" width="100%"></p>
 
 <p align="center">
@@ -49,7 +52,7 @@ Both KOL ranking queries cost0 credits. Profiles and other account details may c
 | Which Binance Square creators should I research? | Influence ranks, profiles, abilities and seven-day total/smart-follower gains |
 | Which AI or crypto YouTube channels are influential? | Separate weekly AI/Web3 ranks, subscriber counts, scores and basic metrics |
 
-Main ranking endpoints return up to 100 accounts on either plan; the separate Pro endpoint returns up to 500 with active Pro access. Detail, hot and weekly lists allow up to10 entries in each group on Free or40 on Pro, subject to source coverage. Local MCP exposes21 tools, including REST-backed usage discovery. [Full MCP / CLI / SDK map →](docs/tools.md)
+Main ranking endpoints return up to 100 accounts on either plan; the separate Pro endpoint returns up to 500 with active Pro access. Detail, hot and weekly lists allow up to10 entries in each group on Free or40 on Pro, subject to source coverage. Local MCP exposes20 tools, including REST-backed usage discovery. [Full MCP / CLI / SDK map →](docs/tools.md)
 
 **Research example:** a10-person ranking → three profiles → three ability models costs at most6 credits. [Research recipes →](docs/recipes.md)
 
@@ -111,7 +114,7 @@ The client reports the actual `X-Credits-Charged` header as `_client.credits_cha
 
 ## Read the source time and limitations
 
-X influence uses Smart Followers; hot engagement, rank gain and weekly attention are different measures. `en` is an international pool, not a verified English-only filter. Square growth needs comparable observations within the current influence Top1000. YouTube is a weekly publication, with Web3 mapped to Crypto. Scores are platform-specific.
+X influence uses Smart Followers; hot engagement, rank gain and weekly attention are different measures. `en` is an international pool, not a verified English-only filter. Square currently serves a fixed snapshot; follower-growth rankings are paused. YouTube is a weekly publication, with Web3 mapped to Crypto. Scores are platform-specific.
 
 Circle returns the published **30-day weighted interaction ranking**, including one-way and mutual interactions, in source score order. Only `days=30` is supported. Free accounts can retrieve up to 10 accounts; Pro up to 40. A successful nonempty page costs 1 credit, including cached pages. Missing published results return `status=no_data` with an empty `items` array at zero cost; this does not prove no interactions. Unknown accounts remain 404; source outages, unready or expired publications remain errors. Inspect `meta.window_start_at`, `window_end_at`, `evaluated_at`, `published_at` and `version` for the actual dataset. No online SQL calculation, background prewarming or pending polling is used.
 

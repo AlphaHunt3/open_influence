@@ -1,5 +1,8 @@
 # Tool, CLI and Python reference
 
+> Binance Square serves a fixed snapshot. Automatic updates and 7-day follower-growth rankings are paused. The legacy growth route returns HTTP 410 `feature_paused` without credits being charged. Use the Square influence leaderboard; its source timestamp is unchanged.
+
+
 Checked 2026-11-25 against the public OpenAPI, capabilities and current implementation. Local stdio and hosted MCP each expose **21 tools**, including `get_usage` and `get_kol_ranks_batch`. All listed operations are read-only; account and payment actions belong on the website.
 
 ## Access limits and cost
@@ -29,7 +32,7 @@ CLI lists default to10. SDK and local MCP main rankings default to10; optional d
 | `get_binance_square_leaderboard` | `square` | `square_leaderboard()` | `/api/v1/binance-square/leaderboard` | 0 |
 | `get_binance_square_profile` | `square-profile UID` | `square_profile(uid)` | `/api/v1/binance-square/kols/{square_uid}` | 1 |
 | `get_binance_square_abilities` | `square-abilities UID` | `square_abilities(uid)` | `/api/v1/binance-square/kols/{square_uid}/abilities` | 1 |
-| `get_binance_square_weekly_trending` | `square-weekly` | `square_weekly()` | `/api/v1/binance-square/weekly/trending` | 0 |
+| `get_binance_square_weekly_trending` (paused; not advertised) | `square-weekly` | `square_weekly()` | `/api/v1/binance-square/weekly/trending` | 0 |
 | `get_youtube_leaderboard` | `youtube` | `youtube_leaderboard()` | `/api/v1/youtube/leaderboard` | 0 |
 | `get_hot_kols` | `hot-kols` | `hot(kind="hot-kols")` | `/api/v1/trending/hot-kols` | 0 |
 | `get_hot_tweets` | `hot-tweets` | `hot(kind="hot-tweets")` | `/api/v1/trending/hot-tweets` | 1 per successful nonempty request |
@@ -147,7 +150,7 @@ Weekly and hot MCP tools publish only `cn` and `en` pools; they do not accept `g
 | `get_hot_kols` | B, engagement with source candidate restrictions | 422 | Yes | Yes | cn |
 | `get_hot_tweets` | B, KOL attention pool | 422 | Yes | Yes | cn |
 | `get_rising_tweets` | B, plus source text-language check | 422 | Yes | Yes | cn |
-| `get_binance_square_weekly_trending` | A, published account language | Yes | Yes | Yes | global |
+| `get_binance_square_weekly_trending` (paused; not advertised) | A, published account language | Yes | Yes | Yes | global |
 | Square / YouTube public leaderboard (no region parameter) | A, unsplit publication | Implicit | — | — | global |
 | REST `/weekly/kols?mode=new_entries` | A, X source pools | Yes | Yes | Yes | cn |
 

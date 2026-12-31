@@ -1,5 +1,8 @@
 # Research recipes
 
+> Binance Square serves a fixed snapshot. Automatic updates and 7-day follower-growth rankings are paused. The legacy growth route returns HTTP 410 `feature_paused` without credits being charged. Use the Square influence leaderboard; its source timestamp is unchanged.
+
+
 These are prompts and workflows, not cached recommendations or invented sample output. The agent should show the live source timestamps and actual credit headers.
 
 ## A creator shortlist for a launch
@@ -35,17 +38,10 @@ Include limitations and timestamps. Do not call either follower growth.
 
 Calls: `get_leaderboard(kind=weekly_growth,sector=web3,region=cn,limit=5)` and `get_weekly_kols(mode=attention,sector=web3,region=cn,limit=5)`. Zero credits.
 
-## Square growth watch
+## Square snapshot
 
-```text
-First inspect current coverage. If Square weekly follower growth has a
-comparable baseline, retrieve the top10. Explain that the candidate pool
-is the current influence Top1000 and the measure is absolute net total
-follower gain. If history is insufficient, show its expected baseline
-date and stop; do not fabricate a trending list or poll repeatedly.
-```
-
-Use `get_binance_square_weekly_trending(limit=10,metric=followers)`. Zero credits for the ranking, including nonempty results. `smart_followers` is a different, monitored-network metric, not all followers.
+Use `get_binance_square_leaderboard` to inspect the fixed influence snapshot.
+Read its source timestamp. Automatic updates and the follower-growth list are paused.
 
 ## Run from a terminal
 
@@ -54,7 +50,6 @@ uv run influence-client x --sector web3 --region cn --limit 5
 uv run influence-client x --kind weekly_growth --sector web3 --region cn --limit 5
 uv run influence-client weekly --mode attention --region cn --limit 5
 uv run influence-client youtube --sector ai --limit 5
-uv run influence-client square-weekly --metric smart_followers --limit 5
 ```
 
 ## Today’s content and this week’s creators

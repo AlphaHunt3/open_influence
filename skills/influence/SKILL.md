@@ -3,6 +3,9 @@ name: influence
 description: Discover influential AI and Web3 creators across X, Binance Square and YouTube; inspect ranks, published expertise and precisely defined weekly trends through XHunt Influence.
 ---
 
+> Binance Square serves a fixed snapshot. Automatic updates and 7-day follower-growth rankings are paused. The legacy growth route returns HTTP 410 `feature_paused` without credits being charged. Use the Square influence leaderboard; its source timestamp is unchanged.
+
+
 # Influence research
 
 Use this Skill for creator/KOL discovery and shortlist research. It requires `XHUNT_API_KEY`, uv, and a local checkout with `uv sync --locked`. Set `INFLUENCE_CLIENT_DIR` to the absolute checkout path. Never ask the user to paste a key into a public conversation; direct them to https://mcp.xhunt.ai/account and local private configuration.

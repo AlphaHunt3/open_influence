@@ -155,7 +155,6 @@ async def get_binance_square_abilities(square_uid: str) -> dict:
     return await call("square_abilities", square_uid=square_uid)
 
 
-@server.tool(annotations=READ_ONLY)
 async def get_binance_square_weekly_trending(limit: Limit | None = None,
         metric: Literal["followers", "smart_followers"] = "followers", region: SquareRegion = "global") -> dict:
     """Current global Square Top1000 ranked by net 7-day gain, filtered by published language before limiting (en includes en-*; cn includes zh-*). Needs history and a server with region support. Zero credits; authentication and rate limits apply."""
@@ -197,4 +196,6 @@ for name, note in {
     "get_rising_tweets": RISING_REGION + " " + RISING_SECTOR,
     "get_binance_square_weekly_trending": SQUARE,
 }.items():
-    server._tool_manager.get_tool(name).description += " " + note
+    tool = server._tool_manager.get_tool(name)
+    if tool is not None:
+        tool.description += " " + note
